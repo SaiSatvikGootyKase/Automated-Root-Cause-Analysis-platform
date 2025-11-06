@@ -1,0 +1,91 @@
+================================================================================
+  AUTOMATED RCA PLATFORM - QUICK START GUIDE
+================================================================================
+
+✅ ALL CODE IS COMPLETE AND READY TO RUN!
+
+================================================================================
+STEP 1: COPY TO UBUNTU
+================================================================================
+Copy the entire 'rca-platform' folder to your Ubuntu server.
+
+================================================================================
+STEP 2: RUN INSTALLATION
+================================================================================
+cd rca-platform/scripts
+sudo bash bootstrap_ubuntu.sh
+
+This will:
+- Install Kafka, Zookeeper, Nagios, SNMP
+- Set up all Python dependencies
+- Configure systemd services
+- Create Kafka topics
+- Deploy all scripts to /opt/rca-platform/
+
+Time: 5-10 minutes
+
+================================================================================
+STEP 3: VERIFY SERVICES
+================================================================================
+sudo systemctl status zookeeper kafka snmptrapd rca-processor --no-pager
+
+All should show: active (running)
+
+================================================================================
+STEP 4: RUN TEST
+================================================================================
+sudo bash /opt/rca-platform/scripts/test_rca.sh
+
+This sends test events and shows results.
+
+================================================================================
+STEP 5: MONITOR LIVE (OPTIONAL)
+================================================================================
+Open 2 terminals:
+
+Terminal 1 - Watch alarms:
+/opt/kafka/bin/kafka-console-consumer.sh \
+    --bootstrap-server localhost:9092 \
+    --topic alarms \
+    --from-beginning
+
+Terminal 2 - Watch RCA results:
+/opt/kafka/bin/kafka-console-consumer.sh \
+    --bootstrap-server localhost:9092 \
+    --topic rca_results \
+    --from-beginning
+
+================================================================================
+FILE LOCATIONS AFTER INSTALLATION
+================================================================================
+Platform files:     /opt/rca-platform/
+Kafka:              /opt/kafka/
+Nagios configs:     /etc/nagios4/conf.d/
+Dependencies:       /opt/rca-platform/config/dependencies.json
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+Check service logs:
+  sudo journalctl -u kafka -n 50 --no-pager
+  sudo journalctl -u rca-processor -n 50 --no-pager
+
+Restart services:
+  sudo systemctl restart zookeeper kafka snmptrapd rca-processor
+
+================================================================================
+FOR DETAILED HELP
+================================================================================
+See SETUP_GUIDE.md for:
+- Complete step-by-step instructions
+- Detailed troubleshooting
+- Test scenarios
+- Configuration options
+
+See README.md for:
+- Project overview
+- Architecture explanation
+- Quick reference
+
+================================================================================
+

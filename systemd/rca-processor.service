@@ -1,0 +1,16 @@
+[Unit]
+Description=RCA Kafka Processor
+After=network.target kafka.service
+
+[Service]
+Type=simple
+ExecStart=/opt/rca-platform/venv/bin/python3 /opt/rca-platform/kafka/rca_processor.py
+Restart=on-failure
+Environment=KAFKA_BOOTSTRAP=localhost:9092
+Environment=RCA_DEPENDENCIES_FILE=/opt/rca-platform/config/dependencies.json
+WorkingDirectory=/opt/rca-platform
+
+[Install]
+WantedBy=multi-user.target
+
+
